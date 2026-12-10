@@ -336,6 +336,20 @@ textarea{resize:vertical;min-height:60px;line-height:1.4}
   .sheet-wrap:last-child .sheet{break-after:auto;page-break-after:auto}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* Curva de bilirrubina (AAP 2022) */
+.bili-fig{position:relative;margin-top:10px;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.bili-fig img{display:block;width:100%;height:auto}
+.bili-fig svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bili-rf label{display:flex;gap:8px;align-items:flex-start;font-size:13px;text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink);margin:5px 0}
+.bili-rf input{margin-top:3px}
+.bili-res{margin-top:8px;font-size:13px;color:var(--ink);min-height:1.4em}
+.bili-res.warn{color:var(--ink-2)}
+.bili-src{margin-top:8px;font-size:11.5px;line-height:1.45;color:var(--ink-3)}
+.bili-src a{color:var(--accent)}
+.bili-big{position:fixed;inset:0;z-index:1000;background:var(--surface);overflow:auto;padding:12px}
+.bili-big .bili-fig{max-width:1700px;margin:8px auto}
+.bili-bar{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.bili-bar .chip{cursor:pointer}
 </style>
 </head>
 <body>
@@ -427,6 +441,62 @@ textarea{resize:vertical;min-height:60px;line-height:1.4}
 
           <button type="button" class="jump" id="jump">Ver e editar todos os documentos &darr;</button>
         </div>
+
+        <details class="sec" id="bili">
+          <summary class="sec-sum">Curva de bilirrubina (AAP 2022)</summary>
+          <div class="sec-body">
+          <p class="listnote">Consulta rápida, não gera papel. Marca o ponto (idade em horas &times; bilirrubina total) sobre a figura oficial dos limiares de fototerapia, para RN com 35 semanas ou mais.</p>
+          <div class="row2" style="grid-template-columns:1fr 1fr">
+            <div class="field">
+              <label for="bili-ig">Idade gestacional</label>
+              <select id="bili-ig">
+                <option value="35">35 semanas</option><option value="36">36 semanas</option>
+                <option value="37">37 semanas</option><option value="38">38 semanas</option>
+                <option value="39" selected>39 semanas</option><option value="40">&ge; 40 semanas</option>
+              </select>
+            </div>
+            <div class="field"></div>
+          </div>
+          <div class="field">
+            <label>Outros fatores de risco de neurotoxicidade <span class="opt">(opcional)</span></label>
+            <div class="bili-rf" id="bili-rf">
+              <label><input type="checkbox" value="hemolise"> Doença hemolítica isoimune (ou outra) ou deficiência de G6PD</label>
+              <label><input type="checkbox" value="sepse"> Sepse ou suspeita clínica de sepse</label>
+              <label><input type="checkbox" value="albumina"> Albumina &lt; 3,0 g/dL</label>
+              <label><input type="checkbox" value="instabilidade"> Instabilidade clínica significativa nas últimas 24 horas</label>
+            </div>
+            <span class="hint">Um ou mais fatores marcados trocam para a figura "com fatores de risco". A idade gestacional já entra nas curvas.</span>
+          </div>
+          <div class="row2" style="grid-template-columns:1fr 1fr">
+            <div class="field">
+              <label for="bili-nasc">Nascimento (data e hora)</label>
+              <input type="datetime-local" id="bili-nasc" class="mono">
+            </div>
+            <div class="field">
+              <label for="bili-coleta">Coleta (data e hora)</label>
+              <input type="datetime-local" id="bili-coleta" class="mono">
+            </div>
+          </div>
+          <span class="hint" style="display:block;margin:-4px 0 8px">Com as duas datas e horas, a idade em horas é calculada sozinha (arredondada para a hora mais próxima). Também dá para digitar as horas direto.</span>
+          <div class="row2" style="grid-template-columns:1fr 1fr">
+            <div class="field">
+              <label for="bili-h">Idade do RN (horas)</label>
+              <input type="number" id="bili-h" class="mono" min="0" max="336" step="1" inputmode="numeric" placeholder="ex.: 48">
+            </div>
+            <div class="field">
+              <label for="bili-bt">Bilirrubina total (mg/dL)</label>
+              <input type="number" id="bili-bt" class="mono" min="0" step="0.1" inputmode="decimal" placeholder="ex.: 12.5">
+            </div>
+          </div>
+          <div class="bili-res" id="bili-res" aria-live="polite"></div>
+          <div class="bili-fig" id="bili-fig">
+            <img id="bili-img" alt="Limiares de fototerapia da AAP 2022 por idade em horas e idade gestacional" src="assets/bili-aap2022-sem-fatores.png">
+            <svg id="bili-svg" viewBox="0 0 3300 1840" preserveAspectRatio="none" aria-hidden="true"></svg>
+          </div>
+          <div class="bili-bar" style="margin-top:8px"><button type="button" class="chip" id="bili-zoom">Ampliar figura</button></div>
+          <p class="bili-src">Compare o ponto com a linha da idade gestacional correspondente (legenda na figura). Fonte: Kemper AR, et al. Clinical Practice Guideline Revision: Management of Hyperbilirubinemia in the Newborn Infant 35 or More Weeks of Gestation. <i>Pediatrics</i> 2022;150(3):e2022058859, Figuras 2 e 3. &copy; American Academy of Pediatrics. A definição dos fatores de risco e as condutas estão na <a href="https://doi.org/10.1542/peds.2022-058859" target="_blank" rel="noopener">diretriz</a>. Apoio à decisão: não substitui o julgamento clínico.</p>
+          </div>
+        </details>
 
         <details class="sec" id="allhead" open>
           <summary class="sec-sum">Todos os documentos</summary>
@@ -1562,6 +1632,73 @@ $('#theme').addEventListener('click', () => {
   }
   rascunhoPronto = true;
   render();
+})();
+/* ======================= CURVA DE BILIRRUBINA (AAP 2022) ======================= */
+(function(){
+  // Calibração dos eixos nas imagens originais (3300 x 1840 px), conferida nos platôs das curvas
+  const IMG = {
+    sem: {src:'assets/bili-aap2022-sem-fatores.png', ymin:6, ymax:24},
+    com: {src:'assets/bili-aap2022-com-fatores.png', ymin:4, ymax:20}
+  };
+  const X0 = 143, X1 = 3238, Y_TOP = 26, Y_BOT = 1594, HMAX = 336;
+  const el = id => document.getElementById(id);
+  const fig = el('bili-fig'), img = el('bili-img'), svg = el('bili-svg'), res = el('bili-res');
+  const riscoCom = () => document.querySelectorAll('#bili-rf input:checked').length > 0;
+
+  function paint(){
+    const risk = riscoCom() ? 'com' : 'sem';
+    const cfg = IMG[risk];
+    if(img.getAttribute('src') !== cfg.src) img.setAttribute('src', cfg.src);
+    const h = parseFloat(el('bili-h').value), bt = parseFloat(el('bili-bt').value);
+    const ig = parseInt(el('bili-ig').value, 10);
+    svg.innerHTML = '';
+    res.classList.remove('warn');
+    const notas = [];
+    if(risk === 'com' && ig >= 39) notas.push('Com fatores de risco, a figura mostra 35, 36, 37 e ≥ 38 semanas: use a linha de ≥ 38.');
+    { const n = el('bili-nasc').value, c = el('bili-coleta').value; if(n && c && new Date(c) < new Date(n)) notas.push('A coleta é anterior ao nascimento.'); }
+    if(isNaN(h) || isNaN(bt)){ res.textContent = notas.join(' ') || 'Informe a idade em horas e a bilirrubina total para marcar o ponto.'; res.classList.add('warn'); return; }
+    if(h < 0 || h > HMAX || bt < cfg.ymin || bt > cfg.ymax){
+      res.textContent = 'Valor fora da área da figura (0 a ' + HMAX + ' h; ' + cfg.ymin + ' a ' + cfg.ymax + ' mg/dL).';
+      res.classList.add('warn'); return;
+    }
+    const x = X0 + (h / HMAX) * (X1 - X0);
+    const y = Y_BOT - ((bt - cfg.ymin) / (cfg.ymax - cfg.ymin)) * (Y_BOT - Y_TOP);
+    svg.innerHTML =
+      '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + Y_BOT + '" stroke="#d00000" stroke-width="5" stroke-dasharray="22 14"/>'
+      + '<line x1="' + X0 + '" y1="' + y + '" x2="' + x + '" y2="' + y + '" stroke="#d00000" stroke-width="5" stroke-dasharray="22 14"/>'
+      + '<circle cx="' + x + '" cy="' + y + '" r="30" fill="#d00000" stroke="#fff" stroke-width="8"/>';
+    res.textContent = 'Ponto: ' + String(bt).replace('.', ',') + ' mg/dL às ' + h + ' h de vida (' + ig + (ig === 40 ? ' ou mais' : '') + ' semanas, ' + (risk === 'com' ? 'com' : 'sem') + ' fatores de risco). ' + notas.join(' ');
+  }
+
+  // Idade em horas a partir de nascimento e coleta (datetime-local: sem fuso, mesmo relógio nos dois)
+  function idadeAuto(){
+    const n = el('bili-nasc').value, c = el('bili-coleta').value;
+    if(!n || !c) return;
+    const dif = (new Date(c) - new Date(n)) / 36e5;
+    if(isNaN(dif)) return;
+    el('bili-h').value = dif < 0 ? '' : String(Math.round(dif));
+    el('bili-h').setCustomValidity(dif < 0 ? 'A coleta é anterior ao nascimento.' : '');
+  }
+  const secao = document.getElementById('bili');
+  secao.addEventListener('input', e => { if(e.target.id === 'bili-nasc' || e.target.id === 'bili-coleta') idadeAuto(); paint(); });
+  secao.addEventListener('change', e => { if(e.target.id === 'bili-nasc' || e.target.id === 'bili-coleta') idadeAuto(); paint(); });
+
+  // Ampliar: o mesmo bloco da figura vira tela cheia
+  const zoomBtn = el('bili-zoom');
+  let big = null;
+  zoomBtn.addEventListener('click', () => {
+    if(big) return;
+    big = document.createElement('div'); big.className = 'bili-big';
+    big.innerHTML = '<div class="bili-bar"><b>Limiares de fototerapia — AAP 2022</b><button type="button" class="chip" id="bili-close">Fechar</button></div>';
+    const home = fig.parentNode, next = fig.nextSibling;
+    big.appendChild(fig); document.body.appendChild(big);
+    const close = () => { home.insertBefore(fig, next); big.remove(); big = null; document.removeEventListener('keydown', onKey); };
+    function onKey(e){ if(e.key === 'Escape') close(); }
+    document.addEventListener('keydown', onKey);
+    big.querySelector('#bili-close').addEventListener('click', close);
+    big.querySelector('#bili-close').focus();
+  });
+  paint();
 })();
 </script>
 </body>

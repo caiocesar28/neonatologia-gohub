@@ -49,6 +49,14 @@ Projeto inspirado e adaptado a partir do gerador de obstetrícia (`enfermaria.go
 
 ---
 
+### 6. Curva de bilirrubina (AAP 2022)
+- Seção de consulta rápida no painel (não gera papel): informa idade gestacional, presença de fatores de risco de neurotoxicidade, idade em horas e bilirrubina total, e marca o ponto sobre a figura oficial dos limiares de fototerapia.
+- As figuras em `assets/` são as Figuras 2 e 3 da diretriz da AAP (Kemper AR et al., *Pediatrics* 2022;150(3):e2022058859), sem alteração dos dados. O site não calcula nem estima limiares: o ponto é só a posição do valor informado nos eixos, e a comparação com a linha da idade gestacional é visual.
+- Os fatores de risco de neurotoxicidade (hemólise/G6PD, sepse, albumina < 3,0 g/dL, instabilidade clínica) são marcados por caixas; qualquer um troca para a figura "com fatores de risco". A idade em horas pode ser calculada a partir da data e hora do nascimento e da coleta.
+- Válido para RN com 35 semanas ou mais, de 0 a 336 horas de vida.
+
+---
+
 ## 🙏 Créditos
 
 Todo o código foi baseado no gerador de obstetrícia [`enfermaria.gohub`](https://joaogualda19.github.io/enfermaria.gohub/), de [joaogualda19](https://github.com/joaogualda19).
