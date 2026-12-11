@@ -53,6 +53,7 @@ Projeto inspirado e adaptado a partir do gerador de obstetrícia (`enfermaria.go
 - Seção de consulta rápida no painel (não gera papel): informa idade gestacional, presença de fatores de risco de neurotoxicidade, idade em horas e bilirrubina total, e marca o ponto sobre a figura oficial dos limiares de fototerapia.
 - As figuras em `assets/` são as Figuras 2 e 3 da diretriz da AAP (Kemper AR et al., *Pediatrics* 2022;150(3):e2022058859), sem alteração dos dados. O site não calcula nem estima limiares: o ponto é só a posição do valor informado nos eixos, e a comparação com a linha da idade gestacional é visual.
 - Os fatores de risco de neurotoxicidade (hemólise/G6PD, sepse, albumina < 3,0 g/dL, instabilidade clínica) são marcados por caixas; qualquer um troca para a figura "com fatores de risco". A idade em horas pode ser calculada a partir da data e hora do nascimento e da coleta.
+- Bilirrubina transcutânea (TcB): marcador próprio (losango roxo) na mesma figura, com o aviso de confirmar com bilirrubina sérica se TcB ≥ 15 mg/dL ou a menos de 3 mg/dL do limiar (regra conforme revisão da diretriz, *Am Fam Physician* 2023;107(5):525-534). A distância de 3 mg/dL é avaliada visualmente na figura.
 - Válido para RN com 35 semanas ou mais, de 0 a 336 horas de vida.
 
 ---
